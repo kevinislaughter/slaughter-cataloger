@@ -162,7 +162,15 @@ In a file edited elsewhere, the same rule applies, the way spreadsheets read it:
 | **Firefox, Safari** | Load the CSV files (pick or drop them); Save downloads the changed files. They count as saved only once you click **I've replaced the files**, after moving the downloads into your library folder | **Not tested in those browsers.** The same code paths are tested in Chromium with folder access and tab locking switched off |
 | Phones and tablets | | Not supported |
 
-Fonts come from Google Fonts when online; offline, the app uses fallback fonts and works the same.
+Fonts come from Google Fonts when online and are kept after first use; with none, the app uses fallback fonts and works the same.
+
+### Installing it as an app
+
+Opened from [kevinislaughter.github.io/slaughter-cataloger](https://kevinislaughter.github.io/slaughter-cataloger/) in Chrome or Edge, the app can be installed (the install icon in the address bar, or the browser menu's **Install**). It then opens in its own window from the Start menu or Dock, with no address bar, and opens with no network at all.
+
+- **Your catalog is unaffected.** It stays a folder of CSV files on your disk; the installed app asks for the folder in the same way, and the working copy and backups behave as before. Nothing passes through the offline helper.
+- **Updates.** The installed copy refreshes itself in the background when you open the app (at most every 12 hours), and only if every file arrived. The new version is used the next time you open it; a window already open is never changed.
+- **The single file** (`dist/slaughter-cataloger-3.html`) is not installable and does not need to be: it already works offline when opened from disk.
 
 ---
 

@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Slaughter Cataloger",
+  "short_name": "Cataloger",
+  "description": "A local-first app for cataloging serial publications. Your catalog is a folder of CSV files on your own computer. Works offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EEF1F3",
+  "theme_color": "#1E2B3C",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "launch_handler": { "client_mode": "focus-existing" }
+}

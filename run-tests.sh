@@ -75,6 +75,7 @@ step "library-rewriting tools: a new output folder only, verified before it is p
 step "tool paths: Beta 2 authority lists, records only in older copies set aside to _left-out/, the term scan's terms and refusal, the package validator's JSON (A2)" node tools/test-tool-paths.js
 step "issue packages: strict ZIP reader, validator, every rejection, lossless conversion (twin)" node tools/test-issuepkg.js
 step "search: normalization, query language, ranking, incremental index, read-only, performance" node tools/test-search.js
+step "installable app: manifest, icons, offline helper (every file of the app stored, all-or-nothing refresh), single file without it" node tools/test-pwa.js
 
 if [ $QUICK = 0 ]; then
   step "Beta 2 → 3.0 round trip (sample library)"         node tools/test-roundtrip.js $B2
@@ -166,6 +167,8 @@ if [ $BROWSER = 1 ]; then
         node tools/test-accessibility.js dist/slaughter-cataloger-3.html
       fi
     }
+    step "browser: installable app: the offline helper registers over http, stores the app, and the app opens with the network cut" \
+      node tools/test-pwa-browser.js
     step "browser: accessibility: axe-core on every stage, text in fields, headings and names, reflow at 320 and 640 px, focus marked and never hidden, the keyboard in Library, Issues, Contents and Names (A6)" accessibility
   else
     printf '\n━━ browser checks — Playwright not found\n'
