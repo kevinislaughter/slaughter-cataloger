@@ -109,7 +109,7 @@ if [ $FORMATS = 1 ]; then
   formats() {
     echo "installing parsers into a temporary folder…"
     ( cd "$TMP" && npm init -y >/dev/null 2>&1 && npm install --no-audit --no-fund --silent \
-        @retorquere/bibtex-parser tslib @citation-js/core @citation-js/plugin-ris @citation-js/plugin-bibtex @wordpress/block-serialization-default-parser ) \
+        @retorquere/bibtex-parser@12.1.13 tslib @citation-js/core @citation-js/plugin-ris @citation-js/plugin-bibtex @wordpress/block-serialization-default-parser ) \
       || { echo "npm install failed (offline? use --offline to skip)"; return 1; }
     node tools/test-formats.js "$TMP"
   }

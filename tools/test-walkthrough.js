@@ -399,7 +399,13 @@ function fakeFS(seedArg) {
   await page.click('.nm-maybe li:has(.nm-form:text-is("Public")) button');
   // Wait for the list to be drawn again (the first GitHub runs counted before it was).
   await page.waitForFunction(n => document.querySelectorAll('.nm-forms > .nm-formlist li').length === n, formsBefore + 1, { timeout: 5000 }).catch(() => {});
-  expect((await page.locator('.nm-forms > .nm-formlist li').count()) === formsBefore + 1, 'adding the bare surname "Public" from the possible forms');
+  const formsAfter = await page.locator('.nm-forms > .nm-formlist li').count();
+  expect(formsAfter === formsBefore + 1, 'adding the bare surname "Public" from the possible forms');
+  if(formsAfter !== formsBefore + 1){   // what the page held, so a failing run on another machine says why
+    console.log('    forms before ' + formsBefore + ', after ' + formsAfter);
+    console.log('    forms now: ' + JSON.stringify(await page.locator('.nm-forms > .nm-formlist li').allInnerTexts()));
+    console.log('    possible forms now: ' + JSON.stringify(await page.locator('.nm-maybe li').allInnerTexts()));
+  }
   await page.selectOption('#f-a-status', 'Confirmed');
   await page.fill('#f-a-dates', '1840–1910');
   await page.locator('#f-a-dates').press('Enter');
