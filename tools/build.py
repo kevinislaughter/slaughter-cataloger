@@ -26,6 +26,7 @@ def inline_js(m):
 
 html = re.sub(r'<link rel="stylesheet" href="([^"]+)">', inline_css, src)
 html = re.sub(r'<script src="([^"]+)"></script>', inline_js, html)
+html = re.sub(r'<!-- pwa:.*?<!-- /pwa -->\n?', '', html, flags=re.S)   # the single file has no manifest or service worker
 html = re.sub(r'<!-- /?build:scripts[^>]*-->\n?', '', html)
 html = html.replace('<head>', '<head>\n<!-- Slaughter Cataloger 3.0, https://github.com/kevinislaughter/slaughter-cataloger. MIT License, Copyright (c) 2026 Kevin I. Slaughter.\n     Includes Preact (MIT) and htm (Apache 2.0); their notices are with their code below. -->', 1)
 out.parent.mkdir(parents=True, exist_ok=True)
