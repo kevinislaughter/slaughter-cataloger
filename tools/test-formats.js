@@ -8,7 +8,7 @@
      HTML outputs → checked for escaping
    usage: node tools/test-formats.js <folder with node_modules holding those packages>
    (run-tests.sh installs them into a temporary folder:
-    npm i @retorquere/bibtex-parser tslib @citation-js/core @citation-js/plugin-ris @citation-js/plugin-bibtex @wordpress/block-serialization-default-parser) */
+    npm i @retorquere/bibtex-parser@12.1.13 tslib @citation-js/core @citation-js/plugin-ris @citation-js/plugin-bibtex @wordpress/block-serialization-default-parser) */
 'use strict';
 const path = require('path'), { createRequire } = require('module'), { pathToFileURL } = require('url');
 const ROOT = path.join(__dirname, '..');
